@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Remises pièces</title>
+<meta name="theme-color" content="#d3121d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Remises">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--red:#d3121d;--ink:#161616;--bg:#f3f3f3;--line:#ddd;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #1668c7;outline-offset:-3px}
+.app{height:100vh;height:100dvh;max-width:760px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg)}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#vR{overflow-y:auto}
+.hd{background:var(--red);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 18px}
+.br{display:flex;align-items:center;gap:16px}
+.lg{height:72px;width:auto;flex:none}
+.br h1{font-size:20px;font-weight:600;line-height:1.2;margin:0}
+.br p{font-size:14px;margin:2px 0 0}
+label.l{display:block;font-size:15px;margin:16px 0 6px}
+.f{position:relative}
+.f input{width:100%;height:54px;font-size:21px;font-weight:600;background:#fff;color:var(--ink);border:0;border-radius:6px;padding:0 54px 0 14px;-webkit-appearance:none;appearance:none}
+.f input::placeholder{font-weight:400;color:#6b6b6b}
+.f input:focus{outline:3px solid var(--ink)}
+.f button{position:absolute;right:0;top:0;width:54px;height:54px;background:none;border:0;color:#555;font-size:26px}
+.res{background:var(--ink);color:#fff;padding:20px 18px}
+.res .n{font-size:18px;line-height:1.35}
+.res .pct{font-size:clamp(76px,24vw,112px);line-height:1;font-weight:600;letter-spacing:-.03em;margin:10px 0 16px}
+.res .big{font-size:27px;font-weight:600;line-height:1.2;margin:8px 0}
+.ln{display:flex;justify-content:space-between;gap:16px;font-size:15px;line-height:1.4;padding:9px 0;border-top:1px solid #444}
+.ln span:first-child{color:#bdbdbd}.ln span:last-child{text-align:right}
+.ck{width:100%;min-height:48px;margin-top:10px;background:none;border:1px solid #8a8a8a;border-radius:6px;color:#fff;font-size:15px}
+.row{display:flex;width:100%;align-items:center;gap:12px;background:#fff;border:0;border-bottom:1px solid var(--line);padding:13px 18px;min-height:54px;text-align:left;font-size:16px}
+.row[aria-pressed=true]{background:#fbe3e4}
+.row b{font-weight:600;color:#b30f18;width:36px}.row span{flex:1}.row i{font-style:normal;font-weight:600;white-space:nowrap}
+.row.s{color:#666}.row.s b{color:#666}.row.s i{font-weight:400;font-size:14px}
+.xh .f input{height:46px;font-size:17px}.xh .f button{height:46px}
+.op{width:100%;min-height:48px;background:var(--ink);color:#fff;border:0;border-radius:6px;font-size:16px;font-weight:600;margin:14px 0 10px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+.sh{display:flex;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);flex:none}
+.sh button{flex:1 0 auto;min-height:48px;background:none;border:0;border-bottom:3px solid transparent;padding:0 14px;font-size:15px;white-space:nowrap}
+.sh button[aria-pressed=true]{border-color:var(--red);font-weight:600}
+.inf{font-size:14px;color:#555;padding:8px 18px;flex:none}
+.tb{flex:1;min-height:0;overflow:auto;background:#fff;-webkit-overflow-scrolling:touch}
+table{border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 11px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+thead th{position:sticky;top:0;background:#e9e9e9;font-weight:600;z-index:2}
+tbody th{background:#f3f3f3;color:#666;font-weight:400;font-size:12px;text-align:right}
+.k{position:sticky;left:0;background:#fff;font-weight:600;z-index:1}thead .k{background:#e9e9e9;z-index:3}
+td.r{text-align:right;font-weight:600}
+tr.on td,tr.on th{background:#fbe3e4}
+tr.sec td{background:var(--ink);color:#fff;font-weight:600}
+.gr{display:grid;grid-template-columns:repeat(5,1fr)}
+.gr div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 2px;text-align:center;font-size:15px;font-weight:600}
+.gr small{display:block;font-size:13px;font-weight:400;color:#555}
+.gr h2{grid-column:1/-1;background:var(--ink);color:#fff;font-size:15px;margin:0;padding:10px 18px}
+.more{width:100%;min-height:52px;border:0;background:#e9e9e9;font-size:15px;position:sticky;left:0}
+nav{display:flex;background:#fff;border-top:1px solid #ccc;padding-bottom:env(safe-area-inset-bottom);flex:none}
+nav button{flex:1;min-height:58px;background:none;border:0;border-top:3px solid transparent;font-size:13px;color:#555;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button[aria-current=page]{color:#b30f18;border-color:var(--red);font-weight:600}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="app">
+<main id="vR">
+  <header class="hd">
+    <div class="br"><img class="lg" src="logo.png" alt="Renault Trucks">
+    <div><h1>Remises pièces</h1><p>Renault Trucks, tarif 2027 01</p></div></div>
+    <label class="l" for="q">Famille de pièce</label>
+    <div class="f"><input id="q" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="N° ou nom"><button id="qx" aria-label="Effacer" hidden>×</button></div>
+  </header>
+  <section class="res" id="res" aria-live="polite" aria-atomic="true"></section>
+  <div id="ls"></div>
+</main>
+<main id="vX" hidden>
+  <header class="hd xh">
+    <div class="br"><img class="lg" src="logo.png" alt="Renault Trucks"><div><h1>Contrôle Excel</h1><p>Contenu du fichier, tarif 2027 01</p></div></div>
+    <a class="op" id="op" href="grille-remises-2027-01.xlsx" download="Grille Remises 2027 01.xlsx">Ouvrir le fichier Excel</a>
+    <div class="f"><input id="x" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Filtrer la feuille" placeholder="Filtrer la feuille"><button id="xx" aria-label="Effacer le filtre" hidden>×</button></div>
+  </header>
+  <div class="sh" id="sh"><button data-s="liste">Liste des FC</button><button data-s="grille">Synthèse</button><button data-s="evo">Évolutions FC</button><button data-s="refs">Références</button></div>
+  <div class="inf" id="inf" aria-live="polite"></div>
+  <div class="tb" id="tb" tabindex="0" aria-label="Contenu de la feuille"></div>
+</main>
+<nav aria-label="Navigation">
+  <button id="nR"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>Recherche</button>
+  <button id="nX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 9.5h18M3 15h18M9 4v16"/></svg>Excel</button>
+</nav>
+</div>
+<script src="data.js"></script>
+<script>
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=s=>String(s).toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const pc=v=>v===null||v===''?'':typeof v==='number'?String(v).replace('.',',')+' %':esc(v);
+const VEH={'1-LCV':'Véhicule utilitaire','3-RT old':'Camion, ancienne gamme','6-RT Current':'Camion, gamme actuelle'};
+const pan=p=>p.replace('Concurrencielle','concurrentielle');
+const F=FAM.map(f=>({l:f[0],c:f[1],n:f[2],r:f[3],p26:f[4],p:f[5],v:f[6],e:f[7],sup:/supprim/i.test(f[2]),k:nm(f[2])}));
+let sel=null;
+function find(){
+  const t=nm($('q').value.trim());
+  if(!t)return F;
+  if(/^\d+$/.test(t))return F.filter(f=>String(f.c).startsWith(t));
+  const w=t.split(/\s+/);
+  return F.filter(f=>w.every(x=>(f.c+' '+f.k).includes(x)));
+}
+function draw(){
+  const raw=$('q').value.trim(),m=find(),d=m.find(f=>f.c===sel)||(raw&&m.length===1?m[0]:null);
+  $('qx').hidden=!raw;
+  const ln=(a,b)=>`<div class="ln"><span>${a}</span><span>${esc(b)}</span></div>`;
+  let h;
+  if(!m.length)h=`<div class="big">Famille introuvable</div><div class="n">« ${esc(raw)} » n'est pas dans le fichier 2027 01.</div>`;
+  else if(!d)h=`<div class="n">${raw?m.length+' familles trouvées. Touche la bonne.':'Tape un numéro ou un nom de famille.'}</div>`;
+  else{
+    const ck=`<button class="ck" data-ck="${d.c}">Contrôler dans l'Excel (ligne ${d.l})</button>`;
+    if(d.sup)h=`<div class="n">${d.c}</div><div class="big">Famille supprimée</div><div class="n">Pas de remise au tarif 2027 01.</div>`+ck;
+    else h=`<div class="n">${d.c} · ${esc(d.n)}</div>`+(d.r===null?'<div class="big">Remise non renseignée</div>':`<div class="pct">${pc(d.r)}</div>`)+(d.p&&d.p!=='#N/A'?ln('Panier 2027',pan(d.p)):'')+(VEH[d.v]?ln('Véhicule',VEH[d.v]):'')+ck;
+  }
+  $('res').innerHTML=h;
+  $('ls').innerHTML=m.map(f=>`<button class="row${f.sup?' s':''}" data-c="${f.c}" aria-pressed="${f===d}"><b>${f.c}</b><span>${f.sup?'Famille supprimée':esc(f.n)}</span><i>${f.sup?'':f.r===null?'Non renseignée':pc(f.r)}</i></button>`).join('');
+}
+$('q').oninput=()=>{sel=null;draw()};
+$('q').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('qx').onclick=()=>{$('q').value='';sel=null;draw();$('q').focus()};
+$('ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=+b.dataset.c;$('q').blur();draw();$('vR').scrollTop=0};
+$('res').onclick=e=>{const b=e.target.closest('[data-ck]');if(!b)return;sheet='liste';mark=+b.dataset.ck;$('x').value='';go('X');table();const r=document.querySelector('tr.on');if(r)$('tb').scrollTop=r.offsetTop-$('tb').clientHeight/2};
+
+let sheet='liste',mark=null,lim=200;
+const H={liste:['Ligne','FC','% Remise','Désignation','Panier 2026','Panier 2027','Véhicule','Évolution'],evo:['Ligne','FC','% Remise','Désignation','Panier 2026','Panier 2027','Évolution'],refs:['Ligne','Référence','Désignation','FC 2026','Panier 2026','FC 2027','Panier 2027']};
+function table(){
+  for(const b of $('sh').children)b.setAttribute('aria-pressed',b.dataset.s===sheet);
+  const t=nm($('x').value.trim());$('xx').hidden=!t;
+  if(sheet==='refs'&&!window.REFS){
+    $('tb').innerHTML='';$('inf').textContent='Chargement des références…';
+    if(!$('rj')){const s=document.createElement('script');s.id='rj';s.src='refs.js';s.onload=()=>{if(sheet==='refs')table()};s.onerror=()=>{s.remove();if(sheet==='refs')$('inf').textContent='Références non chargées. Vérifie la connexion puis touche à nouveau l’onglet.'};document.head.append(s)}
+    return;
+  }
+  if(sheet==='grille'){
+    const g=GRILLE.filter(x=>!t||String(x[0]).startsWith(t));let c=0,h='';
+    for(const [k,v] of g){const z=Math.floor(k/100);if(z!==c){c=z;h+=`<h2>Familles ${z}xx</h2>`}h+=`<div><small>${k}</small>${pc(v)||'vide'}</div>`}
+    $('tb').innerHTML=`<div class="gr">${h}</div>`;
+    $('inf').textContent=`${g.length} familles. Le fichier met 0 % aux familles supprimées.`;return;
+  }
+  const sw=r=>r.length>2?[r[0],r[1],r[3],r[2],...r.slice(4)]:r;
+  const all=sheet==='liste'?FAM.map(sw):sheet==='evo'?EVO.map(sw):REFS;
+  const m=t?all.filter(r=>r.length>2&&nm(r.slice(1).join(' ')).includes(t)):all;
+  const cut=sheet==='refs'?m.slice(0,lim):m,pi=sheet==='refs'?-1:2;
+  $('tb').innerHTML='<table><thead><tr>'+H[sheet].map((x,i)=>`<th scope="col"${i===1?' class="k"':''}>${x}</th>`).join('')+'</tr></thead><tbody>'+cut.map(r=>r.length===2?`<tr class="sec"><td>${r[0]}</td><td colspan="6">${esc(r[1])}</td></tr>`:`<tr${sheet==='liste'&&r[1]===mark?' class="on"':''}>`+r.map((v,i)=>i===0?`<th scope="row">${v}</th>`:`<td${i===1?' class="k"':i===pi?' class="r"':''}>${i===pi?pc(v):esc(v)}</td>`).join('')+'</tr>').join('')+'</tbody></table>'+(cut.length<m.length?'<button class="more" id="more">Afficher 500 lignes de plus</button>':'');
+  const n=m.filter(r=>r.length>2).length;
+  $('inf').textContent=n?`${n.toLocaleString('fr-FR')} ligne${n>1?'s':''}, numérotées comme dans l'Excel`:'Aucune ligne trouvée';
+}
+$('sh').onclick=e=>{const b=e.target.closest('button');if(!b)return;sheet=b.dataset.s;lim=200;table();$('tb').scrollTop=0;$('tb').scrollLeft=0};
+$('x').oninput=()=>{lim=200;table();$('tb').scrollTop=0};
+$('xx').onclick=()=>{$('x').value='';table();$('x').focus()};
+$('tb').onclick=e=>{if(e.target.id==='more'){const y=$('tb').scrollTop;lim+=500;table();$('tb').scrollTop=y}};
+
+let file=null;
+function prep(){if(file||!navigator.canShare)return;fetch($('op').href).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{file=new File([b],'Grille Remises 2027 01.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}).catch(()=>{})}
+$('op').onclick=e=>{
+  if(!file||!matchMedia('(pointer:coarse)').matches||!navigator.canShare({files:[file]}))return;
+  e.preventDefault();
+  navigator.share({files:[file]}).catch(x=>{if(x.name!=='AbortError')location.href=$('op').href});
+};
+function go(v){
+  $('vR').hidden=v!=='R';$('vX').hidden=v!=='X';
+  for(const k of ['R','X'])v===k?$('n'+k).setAttribute('aria-current','page'):$('n'+k).removeAttribute('aria-current');
+  if(v==='X')prep();
+}
+$('nR').onclick=()=>go('R');
+$('nX').onclick=()=>{go('X');table()};
+draw();go('R');
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
